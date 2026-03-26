@@ -1,6 +1,6 @@
 import MainLayout from '@/Layouts/MainLayout'
 import { Link } from '@inertiajs/react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Star } from 'lucide-react'
 
 const categories = [
     { name: 'Figuras', icon: '🗿', slug: 'figuras' },
@@ -11,7 +11,16 @@ const categories = [
     { name: 'Rol & TCG', icon: '🃏', slug: 'rol-tcg' },
 ]
 
-export default function Home() {
+const categoryIcons = {
+    'figuras': '🗿',
+    'juegos-de-mesa': '🎲',
+    'manga-comics': '📚',
+    'gaming': '🎮',
+    'merchandise': '👕',
+    'rol-tcg': '🃏',
+}
+
+export default function Home({ featured }) {
     return (
         <MainLayout>
             {/* Hero */}
@@ -34,6 +43,38 @@ export default function Home() {
                     </Link>
                 </div>
             </section>
+
+            {/* Featured */}
+            {featured.length > 0 && (
+                <section className="max-w-7xl mx-auto px-6 py-16">
+                    <div className="flex items-center justify-between mb-8">
+                        <h2 className="text-xl font-bold flex items-center gap-2">
+                            <Star size={18} className="text-yellow-400" fill="currentColor" /> Productos destacados
+                        </h2>
+                        <Link href="/products" className="text-sm text-purple-400 hover:text-purple-300 transition-colors flex items-center gap-1">
+                            Ver todos <ArrowRight size={14} />
+                        </Link>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                        {featured.map(product => (
+                            <Link
+                                key={product.id}
+                                href={`/products/${product.id}`}
+                                className="group bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-purple-500/40 transition-all"
+                            >
+                                <div className="aspect-square bg-gradient-to-br from-purple-900/30 to-gray-900 flex items-center justify-center text-5xl">
+                                    {categoryIcons[product.category]}
+                                </div>
+                                <div className="p-4">
+                                    <h3 className="text-sm font-semibold text-white leading-snug group-hover:text-purple-300 transition-colors mb-1">{product.name}</h3>
+                                    <p className="text-xs text-gray-500 mb-3 line-clamp-2">{product.description}</p>
+                                    <span className="text-lg font-bold text-purple-400">{product.price}€</span>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            )}
 
             {/* Categories */}
             <section className="max-w-7xl mx-auto px-6 py-16">
